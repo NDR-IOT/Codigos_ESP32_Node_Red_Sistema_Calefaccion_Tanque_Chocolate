@@ -1,10 +1,1099 @@
 [
     {
+        "id": "flow1",
+        "type": "tab",
+        "label": "Monitoreo Ambiental ESP32",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "6833dba223f7a2de",
+        "type": "tab",
+        "label": "Invernaderos",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "choco_flow_2026",
         "type": "tab",
         "label": "Tanque de Chocolate",
         "disabled": false,
         "info": "Monitoreo y control MQTT del tanque"
+    },
+    {
+        "id": "tab_opto_dos_pestanas",
+        "type": "tab",
+        "label": "Luces Navideñas (2 Pestañas)",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "a6e6fc27737a752a",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#419f47",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "reset": false
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "fa829b072fd2a157",
+        "type": "ui_tab",
+        "name": "INVERNADERO_1",
+        "icon": "dashboard",
+        "order": 6,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "65bb7dedd648634a",
+        "type": "ui_group",
+        "name": "FILAS 1 AL 5",
+        "tab": "fa829b072fd2a157",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "391a321c804bb1b1",
+        "type": "ui_group",
+        "name": "FILAS 6 AL 10",
+        "tab": "fa829b072fd2a157",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "73edc3f7dfa2b8f2",
+        "type": "ui_tab",
+        "name": "INVERNADERO_2",
+        "icon": "dashboard",
+        "order": 7,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e193c4327d21e2bb",
+        "type": "ui_group",
+        "name": "FILAS 1 AL 5",
+        "tab": "73edc3f7dfa2b8f2",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "64f0b1f4f92a57b2",
+        "type": "ui_group",
+        "name": "FILAS 6 AL 10",
+        "tab": "73edc3f7dfa2b8f2",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "mqtt_broker_1",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Publico",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "nodered-monitoreo-001",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthQos": "0",
+        "willQos": "0"
+    },
+    {
+        "id": "ui_tab_main",
+        "type": "ui_tab",
+        "name": "Monitoreo Ambiental",
+        "icon": "dashboard",
+        "order": 5
+    },
+    {
+        "id": "ui_group_sensores",
+        "type": "ui_group",
+        "name": "Sensores en tiempo real",
+        "tab": "ui_tab_main",
+        "order": 1,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "ui_group_historial",
+        "type": "ui_group",
+        "name": "Historial",
+        "tab": "ui_tab_main",
+        "order": 2,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "ui_group_alarma",
+        "type": "ui_group",
+        "name": "Alarmas",
+        "tab": "ui_tab_main",
+        "order": 3,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "choco_broker_2026",
+        "type": "mqtt-broker",
+        "name": "HiveMQ tanque",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "30",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "choco_ui_tab_mon_2026",
+        "type": "ui_tab",
+        "name": "Tanque · Monitoreo",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "choco_ui_tab_ctrl_2026",
+        "type": "ui_tab",
+        "name": "Tanque · Control",
+        "icon": "settings_remote",
+        "order": 4,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "choco_grp_gauges_2026",
+        "type": "ui_group",
+        "name": "Temperaturas y nivel",
+        "tab": "choco_ui_tab_mon_2026",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "choco_grp_mon_2026",
+        "type": "ui_group",
+        "name": "Estado del sistema",
+        "tab": "choco_ui_tab_mon_2026",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "choco_grp_alert_2026",
+        "type": "ui_group",
+        "name": "Alertas",
+        "tab": "choco_ui_tab_mon_2026",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "choco_grp_ctrl_2026",
+        "type": "ui_group",
+        "name": "Operación",
+        "tab": "choco_ui_tab_ctrl_2026",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "choco_grp_set_2026",
+        "type": "ui_group",
+        "name": "Ajustes",
+        "tab": "choco_ui_tab_ctrl_2026",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "27a83dbaa4398e71",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true
+    },
+    {
+        "id": "tab_nixon_privado",
+        "type": "ui_tab",
+        "name": "Encendido luces navideña casa Nixon",
+        "icon": "lock",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "tab_casa_publica",
+        "type": "ui_tab",
+        "name": "Encendido luces navideña casa",
+        "icon": "wb_incandescent",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "grp_privado",
+        "type": "ui_group",
+        "name": "Luces Navideñas Casa Nixon",
+        "tab": "tab_nixon_privado",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_invitados",
+        "type": "ui_group",
+        "name": "Luces Navideñas Casa ",
+        "tab": "tab_casa_publica",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "mqtt_in_datos",
+        "type": "mqtt in",
+        "z": "flow1",
+        "name": "Datos ESP32",
+        "topic": "monitoreo/datos",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "mqtt_broker_1",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "func_split"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_in_alarma",
+        "type": "mqtt in",
+        "z": "flow1",
+        "name": "Alarma ESP32",
+        "topic": "monitoreo/alarma",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "mqtt_broker_1",
+        "inputs": 0,
+        "x": 150,
+        "y": 400,
+        "wires": [
+            [
+                "notif_alarma"
+            ]
+        ]
+    },
+    {
+        "id": "func_split",
+        "type": "function",
+        "z": "flow1",
+        "name": "Separar variables",
+        "func": "flow.set('ultimo', msg.payload);\nreturn [\n  { payload: msg.payload.temperatura },\n  { payload: msg.payload.humedad },\n  { payload: msg.payload.luz_pct },\n  { payload: msg.payload.calidad_aire_pct },\n  { payload: msg.payload.alarma }\n];",
+        "outputs": 5,
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "gauge_temp",
+                "chart_temp"
+            ],
+            [
+                "gauge_hum",
+                "chart_hum"
+            ],
+            [
+                "gauge_luz"
+            ],
+            [
+                "gauge_aire"
+            ],
+            [
+                "led_alarma_ui"
+            ]
+        ]
+    },
+    {
+        "id": "gauge_temp",
+        "type": "ui_gauge",
+        "z": "flow1",
+        "name": "Temperatura",
+        "group": "ui_group_sensores",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Temperatura (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "25",
+        "seg2": "32",
+        "diff": false,
+        "className": "",
+        "x": 620,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "gauge_hum",
+        "type": "ui_gauge",
+        "z": "flow1",
+        "name": "Humedad",
+        "group": "ui_group_sensores",
+        "order": 2,
+        "gtype": "gage",
+        "title": "Humedad (%)",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "60",
+        "seg2": "75",
+        "x": 610,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "gauge_luz",
+        "type": "ui_gauge",
+        "z": "flow1",
+        "name": "Luminosidad",
+        "group": "ui_group_sensores",
+        "order": 3,
+        "width": "",
+        "height": "",
+        "gtype": "gage",
+        "title": "Luminosidad (%)",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#ff052b",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "22",
+        "seg2": "32",
+        "diff": false,
+        "className": "",
+        "x": 620,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "gauge_aire",
+        "type": "ui_gauge",
+        "z": "flow1",
+        "name": "Calidad Aire",
+        "group": "ui_group_sensores",
+        "order": 4,
+        "width": "",
+        "height": "",
+        "gtype": "gage",
+        "title": "Calidad del Aire (%)",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "50",
+        "seg2": "59",
+        "diff": false,
+        "className": "",
+        "x": 620,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "chart_temp",
+        "type": "ui_chart",
+        "z": "flow1",
+        "name": "Historial Temperatura",
+        "group": "ui_group_historial",
+        "order": 1,
+        "label": "Temperatura en el tiempo",
+        "chartType": "line",
+        "xformat": "HH:mm:ss",
+        "removeOlder": 1,
+        "removeOlderPoints": "60",
+        "removeOlderUnit": "3600",
+        "outputs": 1,
+        "x": 630,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "chart_hum",
+        "type": "ui_chart",
+        "z": "flow1",
+        "name": "Historial Humedad",
+        "group": "ui_group_historial",
+        "order": 2,
+        "label": "Humedad en el tiempo",
+        "chartType": "line",
+        "xformat": "HH:mm:ss",
+        "removeOlder": 1,
+        "removeOlderPoints": "60",
+        "removeOlderUnit": "3600",
+        "outputs": 1,
+        "x": 630,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "led_alarma_ui",
+        "type": "ui_led",
+        "z": "flow1",
+        "order": 1,
+        "group": "ui_group_alarma",
+        "width": "",
+        "height": "",
+        "label": "Alarma activa",
+        "colorForValue": [
+            {
+                "color": "#808080",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#ff0000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Estado Alarma",
+        "x": 620,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "notif_alarma",
+        "type": "ui_toast",
+        "z": "flow1",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "topic": "Alarma Ambiental",
+        "name": "Notificacion Alarma",
+        "x": 380,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "e917414e2ca79b69",
+        "type": "ui_switch",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "label": "switch",
+        "tooltip": "",
+        "group": "65bb7dedd648634a",
+        "order": 1,
+        "width": "8",
+        "height": "1",
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 430,
+        "y": 80,
+        "wires": [
+            [
+                "20ca8bca0e8dc13b"
+            ]
+        ]
+    },
+    {
+        "id": "5be0777f67cacdbc",
+        "type": "ui_switch",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "label": "switch",
+        "tooltip": "",
+        "group": "391a321c804bb1b1",
+        "order": 1,
+        "width": "8",
+        "height": "1",
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 430,
+        "y": 140,
+        "wires": [
+            [
+                "299bdb6015b3955f"
+            ]
+        ]
+    },
+    {
+        "id": "c8d49dc7f54da0ff",
+        "type": "ui_switch",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "label": "switch",
+        "tooltip": "",
+        "group": "e193c4327d21e2bb",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 410,
+        "y": 420,
+        "wires": [
+            [
+                "f55cf6a9e7ce111f"
+            ]
+        ]
+    },
+    {
+        "id": "031c7d6f13c0f038",
+        "type": "ui_switch",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "label": "switch",
+        "tooltip": "",
+        "group": "64f0b1f4f92a57b2",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 410,
+        "y": 480,
+        "wires": [
+            [
+                "f0f39a8f81a9e4c0"
+            ]
+        ]
+    },
+    {
+        "id": "20ca8bca0e8dc13b",
+        "type": "ui_led",
+        "z": "6833dba223f7a2de",
+        "order": 2,
+        "group": "65bb7dedd648634a",
+        "width": "9",
+        "height": "2",
+        "label": "",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 670,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "299bdb6015b3955f",
+        "type": "ui_led",
+        "z": "6833dba223f7a2de",
+        "order": 2,
+        "group": "391a321c804bb1b1",
+        "width": "9",
+        "height": "2",
+        "label": "",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 670,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "f55cf6a9e7ce111f",
+        "type": "ui_led",
+        "z": "6833dba223f7a2de",
+        "order": 1,
+        "group": "e193c4327d21e2bb",
+        "width": 0,
+        "height": 0,
+        "label": "",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 650,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "f0f39a8f81a9e4c0",
+        "type": "ui_led",
+        "z": "6833dba223f7a2de",
+        "order": 1,
+        "group": "64f0b1f4f92a57b2",
+        "width": 0,
+        "height": 0,
+        "label": "",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "",
+        "x": 650,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "7a3c05ed940b7a9c",
+        "type": "inject",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 400,
+        "y": 220,
+        "wires": [
+            [
+                "ac1dd3ee1c78d857"
+            ]
+        ]
+    },
+    {
+        "id": "50404db2a930f58f",
+        "type": "ui_gauge",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "group": "65bb7dedd648634a",
+        "order": 3,
+        "width": "7",
+        "height": "6",
+        "gtype": "gage",
+        "title": "FORMA_GAUGE",
+        "label": "A",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "10",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 850,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "570841d5c691ef49",
+        "type": "ui_gauge",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "group": "65bb7dedd648634a",
+        "order": 4,
+        "width": "5",
+        "height": "6",
+        "gtype": "donut",
+        "title": "FORMA_DONA",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "10",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 840,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "4793e4bd83f8f7bf",
+        "type": "ui_gauge",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "group": "391a321c804bb1b1",
+        "order": 5,
+        "width": "5",
+        "height": "6",
+        "gtype": "compass",
+        "title": "FORMA_COMPAS",
+        "label": "HZ",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "10",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 850,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "f4c8fe46a207074f",
+        "type": "ui_gauge",
+        "z": "6833dba223f7a2de",
+        "name": "",
+        "group": "391a321c804bb1b1",
+        "order": 6,
+        "width": "5",
+        "height": "6",
+        "gtype": "wave",
+        "title": "FORMA_NIVEL",
+        "label": "ml",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "10",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 840,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "ac1dd3ee1c78d857",
+        "type": "range",
+        "z": "6833dba223f7a2de",
+        "minin": "1",
+        "maxin": "100",
+        "minout": "1",
+        "maxout": "10",
+        "action": "roll",
+        "round": true,
+        "property": "payload",
+        "name": "",
+        "x": 570,
+        "y": 220,
+        "wires": [
+            [
+                "50404db2a930f58f",
+                "f4c8fe46a207074f",
+                "4793e4bd83f8f7bf",
+                "570841d5c691ef49"
+            ]
+        ]
+    },
+    {
+        "id": "dcfeed8a85c3262b",
+        "type": "comment",
+        "z": "6833dba223f7a2de",
+        "name": "INVERNADERO 2",
+        "info": "",
+        "x": 570,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "cf2d30bad55ccdb2",
+        "type": "comment",
+        "z": "6833dba223f7a2de",
+        "name": "INVERNADERO 1",
+        "info": "",
+        "x": 570,
+        "y": 40,
+        "wires": []
     },
     {
         "id": "choco_mqtt_in_2026",
@@ -620,112 +1709,806 @@
         ]
     },
     {
-        "id": "choco_broker_2026",
-        "type": "mqtt-broker",
-        "name": "HiveMQ tanque",
-        "broker": "broker.hivemq.com",
-        "port": "1883",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": "4",
-        "keepalive": "30",
-        "cleansession": true,
-        "autoUnsubscribe": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
+        "id": "mqtt_status_p",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Status Nixon",
+        "topic": "nixon/esp32/v3/status",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "fn_header_p",
+                "fn_led_p"
+            ]
+        ]
     },
     {
-        "id": "choco_grp_gauges_2026",
-        "type": "ui_group",
-        "name": "Temperaturas y nivel",
-        "tab": "choco_ui_tab_mon_2026",
+        "id": "mqtt_clock_p",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Reloj Nixon",
+        "topic": "nixon/esp32/v3/bombillo/clock",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "fn_header_p"
+            ]
+        ]
+    },
+    {
+        "id": "fn_header_p",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Estado + Reloj Nixon",
+        "func": "if (msg.topic === \"nixon/esp32/v3/status\") {\n    flow.set(\"online_p\", msg.payload === \"online\");\n} else {\n    flow.set(\"clock_p\", msg.payload);\n}\nlet online = flow.get(\"online_p\");\nlet clk = flow.get(\"clock_p\") || \"Sincronizando...\";\nmsg.payload = online ? (\"🟢 En línea &nbsp;|&nbsp; 🕒 \" + clk) : \"🔴 Sin internet\";\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 400,
+        "y": 100,
+        "wires": [
+            [
+                "ui_header_p"
+            ]
+        ]
+    },
+    {
+        "id": "ui_header_p",
+        "type": "ui_text",
+        "z": "tab_opto_dos_pestanas",
+        "group": "grp_privado",
         "order": 1,
-        "disp": true,
-        "width": "12",
-        "collapse": false,
-        "className": ""
+        "width": "6",
+        "height": "1",
+        "name": "Barra Privado",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "x": 650,
+        "y": 100,
+        "wires": []
     },
     {
-        "id": "choco_grp_mon_2026",
-        "type": "ui_group",
-        "name": "Estado del sistema",
-        "tab": "choco_ui_tab_mon_2026",
+        "id": "mqtt_state_p",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Estado Opto Nixon",
+        "topic": "nixon/esp32/v3/bombillo/state",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "fn_led_p"
+            ]
+        ]
+    },
+    {
+        "id": "fn_led_p",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "LED Nixon",
+        "func": "if (msg.topic === \"nixon/esp32/v3/status\") {\n    flow.set(\"esp_online_p\", msg.payload === \"online\");\n} else {\n    flow.set(\"opto_val_p\", msg.payload);\n}\nlet online = flow.get(\"esp_online_p\");\nlet val = flow.get(\"opto_val_p\") || \"0\";\nmsg.payload = online ? val : \"offline\";\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 390,
+        "y": 180,
+        "wires": [
+            [
+                "ui_led_p"
+            ]
+        ]
+    },
+    {
+        "id": "ui_led_p",
+        "type": "ui_led",
+        "z": "tab_opto_dos_pestanas",
         "order": 2,
-        "disp": true,
-        "width": "12",
-        "collapse": false,
-        "className": ""
+        "group": "grp_privado",
+        "width": "6",
+        "height": "1",
+        "label": "Estado Luces",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#808080",
+                "value": "offline",
+                "valueType": "str"
+            },
+            {
+                "color": "#d93025",
+                "value": "0",
+                "valueType": "str"
+            },
+            {
+                "color": "#1e8e3e",
+                "value": "1",
+                "valueType": "str"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "LED Privado",
+        "x": 650,
+        "y": 180,
+        "wires": []
     },
     {
-        "id": "choco_grp_alert_2026",
-        "type": "ui_group",
-        "name": "Alertas",
-        "tab": "choco_ui_tab_mon_2026",
+        "id": "mqtt_sched_p",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Horario Activo Nixon",
+        "topic": "nixon/esp32/v3/bombillo/sched_active",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 260,
+        "wires": [
+            [
+                "ui_sched_p"
+            ]
+        ]
+    },
+    {
+        "id": "ui_sched_p",
+        "type": "ui_text",
+        "z": "tab_opto_dos_pestanas",
+        "group": "grp_privado",
         "order": 3,
-        "disp": true,
-        "width": "12",
-        "collapse": false,
-        "className": ""
+        "width": "6",
+        "height": "1",
+        "name": "",
+        "label": "Horario:",
+        "format": "<b>{{msg.payload}}</b>",
+        "layout": "row-spread",
+        "x": 380,
+        "y": 260,
+        "wires": []
     },
     {
-        "id": "choco_grp_ctrl_2026",
-        "type": "ui_group",
-        "name": "Operación",
-        "tab": "choco_ui_tab_ctrl_2026",
+        "id": "in_on_p",
+        "type": "ui_text_input",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Hora ON Nixon",
+        "label": "Encender",
+        "group": "grp_privado",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "mode": "time",
+        "delay": "0",
+        "sendOnBlur": true,
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "fn_on_p"
+            ]
+        ]
+    },
+    {
+        "id": "in_off_p",
+        "type": "ui_text_input",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Hora OFF Nixon",
+        "label": "Apagar",
+        "group": "grp_privado",
+        "order": 5,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "mode": "time",
+        "delay": "0",
+        "sendOnBlur": true,
+        "x": 150,
+        "y": 380,
+        "wires": [
+            [
+                "fn_off_p"
+            ]
+        ]
+    },
+    {
+        "id": "fn_on_p",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Temp ON Nixon",
+        "func": "let totalMin = Math.floor(msg.payload / 60000);\nlet h = String(Math.floor(totalMin / 60)).padStart(2, '0');\nlet m = String(totalMin % 60).padStart(2, '0');\nflow.set(\"temp_on_p\", h + \":\" + m);\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "x": 380,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "fn_off_p",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Temp OFF Nixon",
+        "func": "let totalMin = Math.floor(msg.payload / 60000);\nlet h = String(Math.floor(totalMin / 60)).padStart(2, '0');\nlet m = String(totalMin % 60).padStart(2, '0');\nflow.set(\"temp_off_p\", h + \":\" + m);\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "x": 380,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "in_pass_p",
+        "type": "ui_text_input",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Campo Contraseña",
+        "label": "🔒 Contraseña para modificar",
+        "group": "grp_privado",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "mode": "password",
+        "delay": "0",
+        "sendOnBlur": true,
+        "x": 170,
+        "y": 440,
+        "wires": [
+            [
+                "fn_store_pass"
+            ]
+        ]
+    },
+    {
+        "id": "fn_store_pass",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Guardar Clave",
+        "func": "flow.set(\"user_pass\", String(msg.payload || \"\").trim());\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "x": 390,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "btn_save_p",
+        "type": "ui_button",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Guardar Nixon",
+        "group": "grp_privado",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "GUARDAR HORARIO",
+        "color": "",
+        "bgcolor": "#1a73e8",
+        "icon": "check",
+        "payload": "save",
+        "payloadType": "str",
+        "x": 150,
+        "y": 500,
+        "wires": [
+            [
+                "fn_auth_check"
+            ]
+        ]
+    },
+    {
+        "id": "btn_reset_p",
+        "type": "ui_button",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Restaurar Nixon",
+        "group": "grp_privado",
+        "order": 8,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "RESTAURAR ORIGINAL (6 PM - 11 PM)",
+        "color": "#ffffff",
+        "bgcolor": "#5f6368",
+        "icon": "restore",
+        "payload": "reset",
+        "payloadType": "str",
+        "x": 160,
+        "y": 560,
+        "wires": [
+            [
+                "fn_auth_check"
+            ]
+        ]
+    },
+    {
+        "id": "fn_auth_check",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Verificar Clave",
+        "func": "const CLAVE_CORRECTA = \"A0523\";\nlet ingresada = flow.get(\"user_pass\") || \"\";\n\nif (ingresada !== CLAVE_CORRECTA) {\n    return [null, null, { payload: \"❌ Contraseña incorrecta. Acceso denegado.\" }, { payload: \"\" }];\n}\n\nflow.set(\"user_pass\", \"\");\n\nif (msg.payload === \"reset\") {\n    return [\n        { payload: \"18:00\" },\n        { payload: \"23:00\" },\n        { payload: \"✅ Horario original restaurado.\" },\n        { payload: \"\" }\n    ];\n} else {\n    let tOn = flow.get(\"temp_on_p\");\n    let tOff = flow.get(\"temp_off_p\");\n    return [\n        tOn ? { payload: tOn } : null,\n        tOff ? { payload: tOff } : null,\n        { payload: \"✅ Nuevo horario aplicado.\" },\n        { payload: \"\" }\n    ];\n}",
+        "outputs": 4,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 530,
+        "wires": [
+            [
+                "mqtt_out_on_p"
+            ],
+            [
+                "mqtt_out_off_p"
+            ],
+            [
+                "ui_toast_p"
+            ],
+            [
+                "in_pass_p"
+            ]
+        ]
+    },
+    {
+        "id": "ui_toast_p",
+        "type": "ui_toast",
+        "z": "tab_opto_dos_pestanas",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "Seguridad",
+        "name": "Aviso Clave",
+        "x": 650,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "mqtt_out_on_p",
+        "type": "mqtt out",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Pub ON Nixon",
+        "topic": "nixon/esp32/v3/bombillo/time_on",
+        "qos": "0",
+        "retain": "false",
+        "broker": "27a83dbaa4398e71",
+        "x": 660,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "mqtt_out_off_p",
+        "type": "mqtt out",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Pub OFF Nixon",
+        "topic": "nixon/esp32/v3/bombillo/time_off",
+        "qos": "0",
+        "retain": "false",
+        "broker": "27a83dbaa4398e71",
+        "x": 660,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "mqtt_status_inv",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Status Pública",
+        "topic": "nixon/esp32/v3/invitados/status",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 720,
+        "wires": [
+            [
+                "fn_header_inv",
+                "fn_led_inv"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_clock_inv",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Reloj Pública",
+        "topic": "nixon/esp32/v3/invitados/clock",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": false,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 780,
+        "wires": [
+            [
+                "fn_header_inv"
+            ]
+        ]
+    },
+    {
+        "id": "fn_header_inv",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Estado + Reloj Pública",
+        "func": "if (msg.topic === \"nixon/esp32/v3/invitados/status\") {\n    flow.set(\"online_inv\", msg.payload === \"online\");\n} else {\n    flow.set(\"clock_inv\", msg.payload);\n}\nlet online = flow.get(\"online_inv\");\nlet clk = flow.get(\"clock_inv\") || \"Sincronizando...\";\nmsg.payload = online ? (\"🟢 En línea &nbsp;|&nbsp; 🕒 \" + clk) : \"🔴 Sin internet\";\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 380,
+        "y": 740,
+        "wires": [
+            [
+                "ui_header_inv"
+            ]
+        ]
+    },
+    {
+        "id": "ui_header_inv",
+        "type": "ui_text",
+        "z": "tab_opto_dos_pestanas",
+        "group": "grp_invitados",
         "order": 1,
-        "disp": true,
-        "width": "12",
-        "collapse": false,
-        "className": ""
+        "width": "6",
+        "height": "1",
+        "name": "",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "x": 630,
+        "y": 740,
+        "wires": []
     },
     {
-        "id": "choco_grp_set_2026",
-        "type": "ui_group",
-        "name": "Ajustes",
-        "tab": "choco_ui_tab_ctrl_2026",
+        "id": "mqtt_state_inv",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Estado Opto Pública",
+        "topic": "nixon/esp32/v3/invitados/state",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 840,
+        "wires": [
+            [
+                "fn_led_inv"
+            ]
+        ]
+    },
+    {
+        "id": "fn_led_inv",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "LED Pública",
+        "func": "if (msg.topic === \"nixon/esp32/v3/invitados/status\") {\n    flow.set(\"esp_online_inv\", msg.payload === \"online\");\n} else {\n    flow.set(\"opto_val_inv\", msg.payload);\n}\nlet online = flow.get(\"esp_online_inv\");\nlet val = flow.get(\"opto_val_inv\") || \"0\";\nmsg.payload = online ? val : \"offline\";\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 820,
+        "wires": [
+            [
+                "ui_led_inv"
+            ]
+        ]
+    },
+    {
+        "id": "ui_led_inv",
+        "type": "ui_led",
+        "z": "tab_opto_dos_pestanas",
         "order": 2,
-        "disp": true,
-        "width": "12",
-        "collapse": false,
-        "className": ""
+        "group": "grp_invitados",
+        "width": "6",
+        "height": "1",
+        "label": "Estado Luces",
+        "labelPlacement": "left",
+        "labelAlignment": "left",
+        "colorForValue": [
+            {
+                "color": "#808080",
+                "value": "offline",
+                "valueType": "str"
+            },
+            {
+                "color": "#d93025",
+                "value": "0",
+                "valueType": "str"
+            },
+            {
+                "color": "#1e8e3e",
+                "value": "1",
+                "valueType": "str"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "LED Invitados",
+        "x": 640,
+        "y": 820,
+        "wires": []
     },
     {
-        "id": "choco_ui_tab_mon_2026",
-        "type": "ui_tab",
-        "name": "Tanque · Monitoreo",
-        "icon": "dashboard",
-        "order": 1,
-        "disabled": false,
-        "hidden": false
+        "id": "mqtt_sched_inv",
+        "type": "mqtt in",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Horario Activo Pública",
+        "topic": "nixon/esp32/v3/invitados/sched_active",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "27a83dbaa4398e71",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 900,
+        "wires": [
+            [
+                "ui_sched_inv"
+            ]
+        ]
     },
     {
-        "id": "choco_ui_tab_ctrl_2026",
-        "type": "ui_tab",
-        "name": "Tanque · Control",
-        "icon": "settings_remote",
-        "order": 2,
-        "disabled": false,
-        "hidden": false
+        "id": "ui_sched_inv",
+        "type": "ui_text",
+        "z": "tab_opto_dos_pestanas",
+        "group": "grp_invitados",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "",
+        "label": "Horario:",
+        "format": "<b>{{msg.payload}}</b>",
+        "layout": "row-spread",
+        "x": 380,
+        "y": 900,
+        "wires": []
     },
     {
-        "id": "87e803c2e4beaa97",
+        "id": "in_on_inv",
+        "type": "ui_text_input",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Hora ON Pública",
+        "label": "Encender",
+        "group": "grp_invitados",
+        "order": 4,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "mode": "time",
+        "delay": "0",
+        "sendOnBlur": true,
+        "x": 140,
+        "y": 960,
+        "wires": [
+            [
+                "fn_on_inv"
+            ]
+        ]
+    },
+    {
+        "id": "in_off_inv",
+        "type": "ui_text_input",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Hora OFF Pública",
+        "label": "Apagar",
+        "group": "grp_invitados",
+        "order": 5,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "mode": "time",
+        "delay": "0",
+        "sendOnBlur": true,
+        "x": 140,
+        "y": 1020,
+        "wires": [
+            [
+                "fn_off_inv"
+            ]
+        ]
+    },
+    {
+        "id": "fn_on_inv",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Temp ON Pública",
+        "func": "let totalMin = Math.floor(msg.payload / 60000);\nlet h = String(Math.floor(totalMin / 60)).padStart(2, '0');\nlet m = String(totalMin % 60).padStart(2, '0');\nflow.set(\"temp_on_inv\", h + \":\" + m);\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "x": 370,
+        "y": 960,
+        "wires": []
+    },
+    {
+        "id": "fn_off_inv",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Temp OFF Pública",
+        "func": "let totalMin = Math.floor(msg.payload / 60000);\nlet h = String(Math.floor(totalMin / 60)).padStart(2, '0');\nlet m = String(totalMin % 60).padStart(2, '0');\nflow.set(\"temp_off_inv\", h + \":\" + m);\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "x": 370,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "btn_save_inv",
+        "type": "ui_button",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Guardar Pública",
+        "group": "grp_invitados",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "GUARDAR HORARIO",
+        "color": "",
+        "bgcolor": "#1a73e8",
+        "icon": "check",
+        "payload": "save",
+        "payloadType": "str",
+        "x": 140,
+        "y": 1080,
+        "wires": [
+            [
+                "fn_send_inv"
+            ]
+        ]
+    },
+    {
+        "id": "fn_send_inv",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Enviar Pública",
+        "func": "let tOn = flow.get(\"temp_on_inv\");\nlet tOff = flow.get(\"temp_off_inv\");\nreturn [\n    tOn ? { payload: tOn } : null,\n    tOff ? { payload: tOff } : null\n];",
+        "outputs": 2,
+        "noerr": 0,
+        "x": 370,
+        "y": 1080,
+        "wires": [
+            [
+                "mqtt_out_on_inv"
+            ],
+            [
+                "mqtt_out_off_inv"
+            ]
+        ]
+    },
+    {
+        "id": "btn_reset_inv",
+        "type": "ui_button",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Restaurar Pública",
+        "group": "grp_invitados",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "label": "RESTAURAR ORIGINAL (6 PM - 11 PM)",
+        "color": "#ffffff",
+        "bgcolor": "#5f6368",
+        "icon": "restore",
+        "payload": "reset",
+        "payloadType": "str",
+        "x": 150,
+        "y": 1140,
+        "wires": [
+            [
+                "fn_reset_inv"
+            ]
+        ]
+    },
+    {
+        "id": "fn_reset_inv",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Reset Pública",
+        "func": "return [\n    { payload: \"18:00\" },\n    { payload: \"23:00\" }\n];",
+        "outputs": 2,
+        "noerr": 0,
+        "x": 370,
+        "y": 1140,
+        "wires": [
+            [
+                "mqtt_out_on_inv"
+            ],
+            [
+                "mqtt_out_off_inv"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_out_on_inv",
+        "type": "mqtt out",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Pub ON Pública",
+        "topic": "nixon/esp32/v3/invitados/time_on",
+        "qos": "0",
+        "retain": "false",
+        "broker": "27a83dbaa4398e71",
+        "x": 640,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "mqtt_out_off_inv",
+        "type": "mqtt out",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Pub OFF Pública",
+        "topic": "nixon/esp32/v3/invitados/time_off",
+        "qos": "0",
+        "retain": "false",
+        "broker": "27a83dbaa4398e71",
+        "x": 640,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "8be6feb14ada02ec",
+        "type": "comment",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Encendido luces navideñas casa Nixon",
+        "info": "",
+        "x": 430,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "9cef39bedd13ad53",
+        "type": "comment",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Encendido luces navideñas casa mamá",
+        "info": "",
+        "x": 430,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "744fb94a6e15cd87",
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-dashboard": "3.6.6"
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-ui-led": "0.4.11"
         }
     }
 ]
