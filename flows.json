@@ -1709,6 +1709,39 @@
         ]
     },
     {
+        "id": "ui_ctrl_session",
+        "type": "ui_ui_control",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Control Sesión Navegador",
+        "events": "all",
+        "x": 160,
+        "y": 40,
+        "wires": [
+            [
+                "fn_lock_on_leave"
+            ]
+        ]
+    },
+    {
+        "id": "fn_lock_on_leave",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Bloquear al salir",
+        "func": "if (msg.payload === \"lost\") {\n    flow.set(\"unlocked_nixon\", false);\n    flow.set(\"typed_pass\", \"\");\n    return [{ payload: \"🔒 Bloqueado (Ingresa clave para editar)\" }, { payload: \"\" }];\n}\nlet ok = flow.get(\"unlocked_nixon\") === true;\nreturn [\n    { payload: ok ? \"🔓 Sesión desbloqueada\" : \"🔒 Bloqueado (Ingresa clave para editar)\" },\n    null\n];",
+        "outputs": 2,
+        "noerr": 0,
+        "x": 420,
+        "y": 40,
+        "wires": [
+            [
+                "ui_lock_status"
+            ],
+            [
+                "in_pass_p"
+            ]
+        ]
+    },
+    {
         "id": "mqtt_status_p",
         "type": "mqtt in",
         "z": "tab_opto_dos_pestanas",
@@ -1722,7 +1755,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 150,
-        "y": 80,
+        "y": 100,
         "wires": [
             [
                 "fn_header_p",
@@ -1744,10 +1777,11 @@
         "rh": 0,
         "inputs": 0,
         "x": 150,
-        "y": 140,
+        "y": 160,
         "wires": [
             [
-                "fn_header_p"
+                "fn_header_p",
+                "fn_led_p"
             ]
         ]
     },
@@ -1756,11 +1790,11 @@
         "type": "function",
         "z": "tab_opto_dos_pestanas",
         "name": "Estado + Reloj Nixon",
-        "func": "if (msg.topic === \"nixon/esp32/v3/status\") {\n    flow.set(\"online_p\", msg.payload === \"online\");\n} else {\n    flow.set(\"clock_p\", msg.payload);\n}\nlet online = flow.get(\"online_p\");\nlet clk = flow.get(\"clock_p\") || \"Sincronizando...\";\nmsg.payload = online ? (\"🟢 En línea &nbsp;|&nbsp; 🕒 \" + clk) : \"🔴 Sin internet\";\nreturn msg;",
+        "func": "if (msg.topic === \"nixon/esp32/v3/status\") {\n    flow.set(\"online_p\", msg.payload === \"online\");\n} else if (msg.topic === \"nixon/esp32/v3/bombillo/clock\") {\n    flow.set(\"online_p\", true);\n    flow.set(\"clock_p\", msg.payload);\n}\nlet online = flow.get(\"online_p\");\nlet clk = flow.get(\"clock_p\") || \"Sincronizando...\";\nmsg.payload = online ? (\"🟢 En línea &nbsp;|&nbsp; 🕒 \" + clk) : \"🔴 Sin conexión (Reloj interno activo)\";\nreturn msg;",
         "outputs": 1,
         "noerr": 0,
-        "x": 400,
-        "y": 100,
+        "x": 410,
+        "y": 120,
         "wires": [
             [
                 "ui_header_p"
@@ -1779,8 +1813,8 @@
         "label": "",
         "format": "{{msg.payload}}",
         "layout": "row-center",
-        "x": 650,
-        "y": 100,
+        "x": 660,
+        "y": 120,
         "wires": []
     },
     {
@@ -1797,7 +1831,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 160,
-        "y": 200,
+        "y": 220,
         "wires": [
             [
                 "fn_led_p"
@@ -1809,11 +1843,11 @@
         "type": "function",
         "z": "tab_opto_dos_pestanas",
         "name": "LED Nixon",
-        "func": "if (msg.topic === \"nixon/esp32/v3/status\") {\n    flow.set(\"esp_online_p\", msg.payload === \"online\");\n} else {\n    flow.set(\"opto_val_p\", msg.payload);\n}\nlet online = flow.get(\"esp_online_p\");\nlet val = flow.get(\"opto_val_p\") || \"0\";\nmsg.payload = online ? val : \"offline\";\nreturn msg;",
+        "func": "if (msg.topic === \"nixon/esp32/v3/status\") {\n    flow.set(\"esp_online_p\", msg.payload === \"online\");\n} else if (msg.topic === \"nixon/esp32/v3/bombillo/clock\") {\n    flow.set(\"esp_online_p\", true);\n} else {\n    flow.set(\"opto_val_p\", msg.payload);\n}\nlet online = flow.get(\"esp_online_p\");\nlet val = flow.get(\"opto_val_p\") || \"0\";\nmsg.payload = online ? val : \"offline\";\nreturn msg;",
         "outputs": 1,
         "noerr": 0,
-        "x": 390,
-        "y": 180,
+        "x": 400,
+        "y": 200,
         "wires": [
             [
                 "ui_led_p"
@@ -1852,8 +1886,8 @@
         "shape": "circle",
         "showGlow": true,
         "name": "LED Privado",
-        "x": 650,
-        "y": 180,
+        "x": 660,
+        "y": 200,
         "wires": []
     },
     {
@@ -1870,7 +1904,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 170,
-        "y": 260,
+        "y": 280,
         "wires": [
             [
                 "ui_sched_p"
@@ -1889,9 +1923,105 @@
         "label": "Horario:",
         "format": "<b>{{msg.payload}}</b>",
         "layout": "row-spread",
-        "x": 380,
-        "y": 260,
+        "x": 390,
+        "y": 280,
         "wires": []
+    },
+    {
+        "id": "ui_lock_status",
+        "type": "ui_text",
+        "z": "tab_opto_dos_pestanas",
+        "group": "grp_privado",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "name": "Estado Candado",
+        "label": "",
+        "format": "<b>{{msg.payload}}</b>",
+        "layout": "row-center",
+        "x": 670,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "in_pass_p",
+        "type": "ui_text_input",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Campo Contraseña",
+        "label": "🔒 Contraseña",
+        "group": "grp_privado",
+        "order": 5,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "mode": "password",
+        "delay": "50",
+        "sendOnBlur": true,
+        "x": 160,
+        "y": 340,
+        "wires": [
+            [
+                "fn_store_pass"
+            ]
+        ]
+    },
+    {
+        "id": "fn_store_pass",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Guardar Clave",
+        "func": "flow.set(\"typed_pass\", String(msg.payload || \"\").trim());\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "x": 390,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "btn_unlock_p",
+        "type": "ui_button",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Desbloquear",
+        "group": "grp_privado",
+        "order": 6,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "label": "ENTRAR",
+        "color": "#ffffff",
+        "bgcolor": "#1e8e3e",
+        "icon": "lock_open",
+        "payload": "unlock",
+        "payloadType": "str",
+        "x": 150,
+        "y": 400,
+        "wires": [
+            [
+                "fn_unlock_session"
+            ]
+        ]
+    },
+    {
+        "id": "fn_unlock_session",
+        "type": "function",
+        "z": "tab_opto_dos_pestanas",
+        "name": "Validar Sesión",
+        "func": "const CLAVE_CORRECTA = \"A0523\";\nlet ingresada = flow.get(\"typed_pass\") || \"\";\n\nif (ingresada === CLAVE_CORRECTA) {\n    flow.set(\"unlocked_nixon\", true);\n    flow.set(\"typed_pass\", \"\");\n    return [\n        { payload: \"🔓 Sesión desbloqueada (puedes cambiar horas libremente)\" },\n        { payload: \"✅ Acceso concedido hasta que salgas de la app.\" },\n        { payload: \"\" }\n    ];\n} else {\n    flow.set(\"unlocked_nixon\", false);\n    return [\n        { payload: \"🔒 Bloqueado (Clave incorrecta)\" },\n        { payload: \"❌ Contraseña incorrecta.\" },\n        { payload: \"\" }\n    ];\n}",
+        "outputs": 3,
+        "noerr": 0,
+        "x": 390,
+        "y": 400,
+        "wires": [
+            [
+                "ui_lock_status"
+            ],
+            [
+                "ui_toast_p"
+            ],
+            [
+                "in_pass_p"
+            ]
+        ]
     },
     {
         "id": "in_on_p",
@@ -1900,7 +2030,7 @@
         "name": "Hora ON Nixon",
         "label": "Encender",
         "group": "grp_privado",
-        "order": 4,
+        "order": 7,
         "width": "3",
         "height": "1",
         "passthru": false,
@@ -1908,7 +2038,7 @@
         "delay": "0",
         "sendOnBlur": true,
         "x": 150,
-        "y": 320,
+        "y": 460,
         "wires": [
             [
                 "fn_on_p"
@@ -1922,7 +2052,7 @@
         "name": "Hora OFF Nixon",
         "label": "Apagar",
         "group": "grp_privado",
-        "order": 5,
+        "order": 8,
         "width": "3",
         "height": "1",
         "passthru": false,
@@ -1930,7 +2060,7 @@
         "delay": "0",
         "sendOnBlur": true,
         "x": 150,
-        "y": 380,
+        "y": 520,
         "wires": [
             [
                 "fn_off_p"
@@ -1945,8 +2075,8 @@
         "func": "let totalMin = Math.floor(msg.payload / 60000);\nlet h = String(Math.floor(totalMin / 60)).padStart(2, '0');\nlet m = String(totalMin % 60).padStart(2, '0');\nflow.set(\"temp_on_p\", h + \":\" + m);\nreturn null;",
         "outputs": 0,
         "noerr": 0,
-        "x": 380,
-        "y": 320,
+        "x": 390,
+        "y": 460,
         "wires": []
     },
     {
@@ -1957,42 +2087,8 @@
         "func": "let totalMin = Math.floor(msg.payload / 60000);\nlet h = String(Math.floor(totalMin / 60)).padStart(2, '0');\nlet m = String(totalMin % 60).padStart(2, '0');\nflow.set(\"temp_off_p\", h + \":\" + m);\nreturn null;",
         "outputs": 0,
         "noerr": 0,
-        "x": 380,
-        "y": 380,
-        "wires": []
-    },
-    {
-        "id": "in_pass_p",
-        "type": "ui_text_input",
-        "z": "tab_opto_dos_pestanas",
-        "name": "Campo Contraseña",
-        "label": "🔒 Contraseña para modificar",
-        "group": "grp_privado",
-        "order": 6,
-        "width": "6",
-        "height": "1",
-        "passthru": false,
-        "mode": "password",
-        "delay": "0",
-        "sendOnBlur": true,
-        "x": 170,
-        "y": 440,
-        "wires": [
-            [
-                "fn_store_pass"
-            ]
-        ]
-    },
-    {
-        "id": "fn_store_pass",
-        "type": "function",
-        "z": "tab_opto_dos_pestanas",
-        "name": "Guardar Clave",
-        "func": "flow.set(\"user_pass\", String(msg.payload || \"\").trim());\nreturn null;",
-        "outputs": 0,
-        "noerr": 0,
         "x": 390,
-        "y": 440,
+        "y": 520,
         "wires": []
     },
     {
@@ -2001,7 +2097,7 @@
         "z": "tab_opto_dos_pestanas",
         "name": "Guardar Nixon",
         "group": "grp_privado",
-        "order": 7,
+        "order": 9,
         "width": "6",
         "height": "1",
         "passthru": false,
@@ -2012,7 +2108,7 @@
         "payload": "save",
         "payloadType": "str",
         "x": 150,
-        "y": 500,
+        "y": 580,
         "wires": [
             [
                 "fn_auth_check"
@@ -2025,7 +2121,7 @@
         "z": "tab_opto_dos_pestanas",
         "name": "Restaurar Nixon",
         "group": "grp_privado",
-        "order": 8,
+        "order": 10,
         "width": "6",
         "height": "1",
         "passthru": false,
@@ -2036,7 +2132,7 @@
         "payload": "reset",
         "payloadType": "str",
         "x": 160,
-        "y": 560,
+        "y": 640,
         "wires": [
             [
                 "fn_auth_check"
@@ -2047,16 +2143,16 @@
         "id": "fn_auth_check",
         "type": "function",
         "z": "tab_opto_dos_pestanas",
-        "name": "Verificar Clave",
-        "func": "const CLAVE_CORRECTA = \"A0523\";\nlet ingresada = flow.get(\"user_pass\") || \"\";\n\nif (ingresada !== CLAVE_CORRECTA) {\n    return [null, null, { payload: \"❌ Contraseña incorrecta. Acceso denegado.\" }, { payload: \"\" }];\n}\n\nflow.set(\"user_pass\", \"\");\n\nif (msg.payload === \"reset\") {\n    return [\n        { payload: \"18:00\" },\n        { payload: \"23:00\" },\n        { payload: \"✅ Horario original restaurado.\" },\n        { payload: \"\" }\n    ];\n} else {\n    let tOn = flow.get(\"temp_on_p\");\n    let tOff = flow.get(\"temp_off_p\");\n    return [\n        tOn ? { payload: tOn } : null,\n        tOff ? { payload: tOff } : null,\n        { payload: \"✅ Nuevo horario aplicado.\" },\n        { payload: \"\" }\n    ];\n}",
-        "outputs": 4,
+        "name": "Verificar Sesión Activa",
+        "func": "if (flow.get(\"unlocked_nixon\") !== true) {\n    return [null, null, { payload: \"🔒 Primero ingresa la contraseña y presiona ENTRAR.\" }];\n}\n\nif (msg.payload === \"reset\") {\n    return [\n        { payload: \"18:00\" },\n        { payload: \"23:00\" },\n        { payload: \"✅ Horario original restaurado.\" }\n    ];\n} else {\n    let tOn = flow.get(\"temp_on_p\");\n    let tOff = flow.get(\"temp_off_p\");\n    return [\n        tOn ? { payload: tOn } : null,\n        tOff ? { payload: tOff } : null,\n        { payload: \"✅ Nuevo horario aplicado.\" }\n    ];\n}",
+        "outputs": 3,
         "timeout": "",
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 380,
-        "y": 530,
+        "x": 410,
+        "y": 600,
         "wires": [
             [
                 "mqtt_out_on_p"
@@ -2066,9 +2162,6 @@
             ],
             [
                 "ui_toast_p"
-            ],
-            [
-                "in_pass_p"
             ]
         ]
     },
@@ -2087,8 +2180,8 @@
         "className": "",
         "topic": "Seguridad",
         "name": "Aviso Clave",
-        "x": 650,
-        "y": 580,
+        "x": 670,
+        "y": 620,
         "wires": []
     },
     {
@@ -2100,8 +2193,8 @@
         "qos": "0",
         "retain": "false",
         "broker": "27a83dbaa4398e71",
-        "x": 660,
-        "y": 460,
+        "x": 670,
+        "y": 500,
         "wires": []
     },
     {
@@ -2113,8 +2206,8 @@
         "qos": "0",
         "retain": "false",
         "broker": "27a83dbaa4398e71",
-        "x": 660,
-        "y": 520,
+        "x": 670,
+        "y": 560,
         "wires": []
     },
     {
@@ -2131,7 +2224,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 130,
-        "y": 720,
+        "y": 760,
         "wires": [
             [
                 "fn_header_inv",
@@ -2153,10 +2246,11 @@
         "rh": 0,
         "inputs": 0,
         "x": 130,
-        "y": 780,
+        "y": 820,
         "wires": [
             [
-                "fn_header_inv"
+                "fn_header_inv",
+                "fn_led_inv"
             ]
         ]
     },
@@ -2165,11 +2259,11 @@
         "type": "function",
         "z": "tab_opto_dos_pestanas",
         "name": "Estado + Reloj Pública",
-        "func": "if (msg.topic === \"nixon/esp32/v3/invitados/status\") {\n    flow.set(\"online_inv\", msg.payload === \"online\");\n} else {\n    flow.set(\"clock_inv\", msg.payload);\n}\nlet online = flow.get(\"online_inv\");\nlet clk = flow.get(\"clock_inv\") || \"Sincronizando...\";\nmsg.payload = online ? (\"🟢 En línea &nbsp;|&nbsp; 🕒 \" + clk) : \"🔴 Sin internet\";\nreturn msg;",
+        "func": "if (msg.topic === \"nixon/esp32/v3/invitados/status\") {\n    flow.set(\"online_inv\", msg.payload === \"online\");\n} else if (msg.topic === \"nixon/esp32/v3/invitados/clock\") {\n    flow.set(\"online_inv\", true);\n    flow.set(\"clock_inv\", msg.payload);\n}\nlet online = flow.get(\"online_inv\");\nlet clk = flow.get(\"clock_inv\") || \"Sincronizando...\";\nmsg.payload = online ? (\"🟢 En línea &nbsp;|&nbsp; 🕒 \" + clk) : \"🔴 Sin conexión (Reloj interno activo)\";\nreturn msg;",
         "outputs": 1,
         "noerr": 0,
         "x": 380,
-        "y": 740,
+        "y": 780,
         "wires": [
             [
                 "ui_header_inv"
@@ -2189,7 +2283,7 @@
         "format": "{{msg.payload}}",
         "layout": "row-center",
         "x": 630,
-        "y": 740,
+        "y": 780,
         "wires": []
     },
     {
@@ -2206,7 +2300,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 150,
-        "y": 840,
+        "y": 880,
         "wires": [
             [
                 "fn_led_inv"
@@ -2218,11 +2312,11 @@
         "type": "function",
         "z": "tab_opto_dos_pestanas",
         "name": "LED Pública",
-        "func": "if (msg.topic === \"nixon/esp32/v3/invitados/status\") {\n    flow.set(\"esp_online_inv\", msg.payload === \"online\");\n} else {\n    flow.set(\"opto_val_inv\", msg.payload);\n}\nlet online = flow.get(\"esp_online_inv\");\nlet val = flow.get(\"opto_val_inv\") || \"0\";\nmsg.payload = online ? val : \"offline\";\nreturn msg;",
+        "func": "if (msg.topic === \"nixon/esp32/v3/invitados/status\") {\n    flow.set(\"esp_online_inv\", msg.payload === \"online\");\n} else if (msg.topic === \"nixon/esp32/v3/invitados/clock\") {\n    flow.set(\"esp_online_inv\", true);\n} else {\n    flow.set(\"opto_val_inv\", msg.payload);\n}\nlet online = flow.get(\"esp_online_inv\");\nlet val = flow.get(\"opto_val_inv\") || \"0\";\nmsg.payload = online ? val : \"offline\";\nreturn msg;",
         "outputs": 1,
         "noerr": 0,
         "x": 370,
-        "y": 820,
+        "y": 860,
         "wires": [
             [
                 "ui_led_inv"
@@ -2262,7 +2356,7 @@
         "showGlow": true,
         "name": "LED Invitados",
         "x": 640,
-        "y": 820,
+        "y": 860,
         "wires": []
     },
     {
@@ -2279,7 +2373,7 @@
         "rh": 0,
         "inputs": 0,
         "x": 150,
-        "y": 900,
+        "y": 940,
         "wires": [
             [
                 "ui_sched_inv"
@@ -2299,7 +2393,7 @@
         "format": "<b>{{msg.payload}}</b>",
         "layout": "row-spread",
         "x": 380,
-        "y": 900,
+        "y": 940,
         "wires": []
     },
     {
@@ -2317,7 +2411,7 @@
         "delay": "0",
         "sendOnBlur": true,
         "x": 140,
-        "y": 960,
+        "y": 1000,
         "wires": [
             [
                 "fn_on_inv"
@@ -2339,7 +2433,7 @@
         "delay": "0",
         "sendOnBlur": true,
         "x": 140,
-        "y": 1020,
+        "y": 1060,
         "wires": [
             [
                 "fn_off_inv"
@@ -2355,7 +2449,7 @@
         "outputs": 0,
         "noerr": 0,
         "x": 370,
-        "y": 960,
+        "y": 1000,
         "wires": []
     },
     {
@@ -2367,7 +2461,7 @@
         "outputs": 0,
         "noerr": 0,
         "x": 370,
-        "y": 1020,
+        "y": 1060,
         "wires": []
     },
     {
@@ -2387,7 +2481,7 @@
         "payload": "save",
         "payloadType": "str",
         "x": 140,
-        "y": 1080,
+        "y": 1120,
         "wires": [
             [
                 "fn_send_inv"
@@ -2403,7 +2497,7 @@
         "outputs": 2,
         "noerr": 0,
         "x": 370,
-        "y": 1080,
+        "y": 1120,
         "wires": [
             [
                 "mqtt_out_on_inv"
@@ -2430,7 +2524,7 @@
         "payload": "reset",
         "payloadType": "str",
         "x": 150,
-        "y": 1140,
+        "y": 1180,
         "wires": [
             [
                 "fn_reset_inv"
@@ -2446,7 +2540,7 @@
         "outputs": 2,
         "noerr": 0,
         "x": 370,
-        "y": 1140,
+        "y": 1180,
         "wires": [
             [
                 "mqtt_out_on_inv"
@@ -2466,7 +2560,7 @@
         "retain": "false",
         "broker": "27a83dbaa4398e71",
         "x": 640,
-        "y": 1080,
+        "y": 1120,
         "wires": []
     },
     {
@@ -2479,7 +2573,7 @@
         "retain": "false",
         "broker": "27a83dbaa4398e71",
         "x": 640,
-        "y": 1140,
+        "y": 1180,
         "wires": []
     },
     {
@@ -2489,7 +2583,7 @@
         "name": "Encendido luces navideñas casa Nixon",
         "info": "",
         "x": 430,
-        "y": 40,
+        "y": 10,
         "wires": []
     },
     {
@@ -2499,11 +2593,11 @@
         "name": "Encendido luces navideñas casa mamá",
         "info": "",
         "x": 430,
-        "y": 680,
+        "y": 720,
         "wires": []
     },
     {
-        "id": "7c9e030149d71682",
+        "id": "671dde31caeaef3e",
         "type": "global-config",
         "env": [],
         "modules": {
